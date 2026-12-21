@@ -1,0 +1,24 @@
+body { background: #f5f7fb; font-family: 'DM Sans', system-ui, sans-serif; color: #2a3547; }
+.profil { padding: 28px 24px; }
+.profil h1 { margin: 0; font-size: 26px; }
+.profil .gris { margin: 6px 0; color: #6b7890; }
+.grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; margin-top: 24px; }
+.carte { padding: 26px; background: #fff; border: 1px solid #e8ecf3; border-radius: 14px; }
+.carte h3 { margin: 0 0 18px; }
+.identite { text-align: center; }
+.avatar { display: grid; place-items: center; width: 100px; height: 100px; margin: 0 auto 18px; border-radius: 50%; background: #ecf2ff center / cover; color: #5d87ff; font-size: 30px; font-weight: 700; }
+.identite h2 { margin: 0; font-size: 22px; }
+#formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#formulaire label { display: flex; flex-direction: column; gap: 8px; font-weight: 500; }
+#formulaire .large { grid-column: 1 / -1; }
+.profil input { box-sizing: border-box; width: 100%; padding: 12px 16px; border: 1px solid #dfe5ef; border-radius: 10px; font: inherit; color: inherit; }
+.profil input:focus { outline: 2px solid #5d87ff; border-color: transparent; }
+.profil button { padding: 12px 20px; border-radius: 10px; font: inherit; font-weight: 500; cursor: pointer; }
+.secondaire { width: 100%; margin-top: 16px; background: #fff; color: inherit; border: 1px solid #dfe5ef; }
+.principal { justify-self: start; border: 0; background: #5d87ff; color: #fff; }
+
+@media (max-width: 1100px) { .grille { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+    .profil { padding: 16px; }
+    #formulaire { grid-template-columns: 1fr; }
+}
