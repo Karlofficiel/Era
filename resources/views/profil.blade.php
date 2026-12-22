@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
 </head>
 <body>
-    @include('sidebar');
+    @include('sidebar')
 
     <main class="profil">
         <h1>Mon profil</h1>
@@ -26,11 +26,11 @@
             <section class="carte">
                 <h3>Bio et informations</h3>
                 <form id="formulaire">
-                    <label>Nom Complet <input type="text" placeholder="John Doe"></label>
+                    <label>Mot de passe <input type="password" placeholder="4fn.217&"></label>
                     <label>Numéro de téléphone <input type="text" placeholder="+237 682 24 58 90"></label>
-                    <label class="large">Email <input type="email" placeholder="john@example.com"></label>
-                    <label class="large">Bio <input type="text" placeholder="Passionné par la création de bons produits , ùDéveloppeur Full-Stack"></label>
-                    <label class="large">Localisation <input type="text" placeholder="Douala, Cameroun"></label>
+                    <label class="large">Email <input type="email" placeholder="johnwhick@gmail.com"></label>
+                    <label class="large">Bio <input type="text" placeholder="Passionné par la création de bons produits ,  Développeur Full-Stack"></label>
+                    <label class="large">Localisation <input type="text" placeholder="Douala pk 14, Cameroun"></label>
                     <button type="submit" class="principal">Enregistrer</button>
                 </form>
             </section>

@@ -20,3 +20,27 @@ Route::get('/', function () {
 Route::get('/profil', function () {
     return view('profil');
 });
+
+Route::get('/vue', function () {
+        return view('vue');
+});
+
+Route::get('/activites', function () {
+    return view('activites');
+});
+
+Route::get('/annonces', function () {
+    return view('annonces');
+});
+
+Route::get('/parametres', function () {
+    return view('/parametres');
+});
+
+Route::get('/git-award', function () {
+    return view('git-award');
+});
+
+Route::get('/connexion', function () {
+    return view('connexion');
+});

@@ -1,0 +1,103 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: grid; place-items: center; padding: 80px 16px 24px; background: #f5f7fb; color: #2b3445; font-family: 'DM Sans', sans-serif; }
+.retour { position: absolute; top: 24px; left: 24px; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 4px 14px #2b34451a; color: #2b3445; text-decoration: none; font-size: 22px; }
+.carte { display: grid; grid-template-columns: 1fr 1.4fr; width: 100%; max-width: 1050px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px #2b34451a; }
+.accueil { padding: 40px; background: #1d2a57; color: #fff; }
+.badge { display: inline-block; padding: 8px 14px; margin-bottom: 24px; border: 1px solid #5b86fd; border-radius: 20px; font-size: 14px; }
+h2 { font-size: 34px; line-height: 1.15; margin-bottom: 22px; }
+h2 span { display: block; color: #9bb5ff; }
+ul { margin: 28px 0 0 20px; line-height: 2.2; }
+.formulaire { padding: 36px 40px; }
+.marque { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 20px; }
+.logo { width: 30px; height: 30px; border: 8px solid #5b86fd; border-radius: 50%; }
+h1 { font-size: 28px; margin-bottom: 6px; }
+.gris { color: #6b7488; margin-bottom: 26px; }
+label { display: block; margin-bottom: 8px; }
+.champ { display: flex; align-items: center; gap: 10px; padding: 0 16px; margin-bottom: 22px; border: 1px solid #dbe1ee; border-radius: 12px; }
+.champ:focus-within { border-color: #5b86fd; }
+input, button { font: inherit; color: inherit; }
+.champ input { flex: 1; min-width: 0; padding: 15px 0; border: 0; outline: 0; background: none; }
+.champ button { display: flex; border: 0; background: none; cursor: pointer; }
+.champ button[aria-pressed="true"] { color: #5b86fd; }
+.icone { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.options { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 24px; }
+.lien { border: 0; background: none; color: #3864df; font-weight: 700; cursor: pointer; }
+#aide:not(:empty) { margin-bottom: 18px; }
+.principal { width: 100%; padding: 16px; border: 0; border-radius: 30px; background: #5b86fd; color: #fff; font-weight: 700; cursor: pointer; }
+@media (max-width: 760px) {
+    .carte { grid-template-columns: 1fr; }
+    .accueil { display: none; }
+    .formulaire { padding: 28px 22px; }
+}
+.champ select { flex: 1; min-width: 0; padding: 15px 0; border: 0; outline: 0; background: #fff; font: inherit; color: inherit; }
+
+/* Fond technologique flottant */
+.accueil { position: relative; overflow: hidden; isolation: isolate; }
+.tech { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(#5b86fd1f 1px, transparent 1px), linear-gradient(90deg, #5b86fd1f 1px, transparent 1px); background-size: 34px 34px; }
+.tech::before { content: ""; position: absolute; width: 320px; height: 320px; right: -90px; bottom: -60px; border-radius: 50%; background: #5b86fd; opacity: .45; filter: blur(70px); animation: flotter 9s ease-in-out infinite alternate; }
+.tech svg { position: absolute; left: 5%; bottom: 4%; width: 90%; fill: #9bb5ff; stroke: #5b86fd; stroke-width: 1; opacity: .65; animation: flotter 7s ease-in-out infinite alternate; }
+.tech path { fill: none; }
+.tech span { position: absolute; padding: 8px 14px; border: 1px solid #9bb5ff55; border-radius: 12px; background: #5b86fd22; color: #c5d4ff; font-family: monospace; animation: flotter 6s ease-in-out infinite alternate; }
+.tech span:nth-of-type(1) { top: 5%; right: 8%; }
+.tech span:nth-of-type(2) { top: 56%; right: 10%; animation-delay: -2s; }
+.tech span:nth-of-type(3) { top: 68%; left: 9%; animation-delay: -4s; }
+.tech span:nth-of-type(4) { bottom: 5%; right: 16%; animation-delay: -1s; }
+@keyframes flotter { from { transform: translateY(-9px); } to { transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .tech, .tech * , .tech::before { animation: none !important; } }
+
+/* Champ Niveau intégré au cadre */
+.champ select#niveau { appearance: none; -webkit-appearance: none; flex: 1; width: 100%; border: 0; outline: 0; background: transparent; cursor: pointer; }
+.champ:has(select)::after { content: ""; width: 8px; height: 8px; border-right: 2px solid #2b3445; border-bottom: 2px solid #2b3445; transform: rotate(45deg); pointer-events: none; }
+
+/* Taille réduite, liste entièrement cliquable et pied de page */
+body { display: flex; flex-direction: column; align-items: center; padding: 0; }
+.retour { top: 40px; left: 32px; width: 44px; height: 44px; }
+.carte { max-width: 880px; margin: auto 0; flex-shrink: 0; }
+body > .carte { width: calc(100% - 32px); margin-top: auto; margin-bottom: auto; }
+.accueil, .formulaire { padding: 24px 32px; }
+.badge { margin-bottom: 16px; }
+h2 { font-size: 27px; margin-bottom: 14px; }
+ul { margin-top: 16px; line-height: 1.9; }
+.marque { margin-bottom: 8px; }
+h1 { font-size: 24px; }
+.gris { margin-bottom: 14px; }
+label { margin-bottom: 4px; }
+.champ { margin-bottom: 12px; }
+.champ input { padding: 10px 0; }
+.options { margin-bottom: 14px; }
+.principal { padding: 12px; }
+.champ:has(select) { position: relative; height: 46px; }
+.champ select#niveau { position: absolute; inset: 0; height: 100%; padding: 0 44px 0 46px; }
+.champ:has(select) .icone { pointer-events: none; }
+.champ:has(select)::after { position: absolute; right: 18px; top: 17px; }
+.tech svg { opacity: .3; height: 36%; }
+.pied { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 32px; margin-top: 24px; background: #1d2a57; color: #c5d4ff; font-size: 14px; }
+.carte { margin-top: 40px !important; }
+body > .retour + .carte { margin-bottom: 0 !important; }
+.pied { margin-top: auto; }
+body > .carte { margin-bottom: 24px !important; }
+@media (max-width: 760px) { .carte { margin-top: 100px !important; } }
+
+/* Téléphones */
+@media (max-width: 760px) {
+    body { min-height: 100dvh; }
+    .retour { top: 12px; left: 12px; width: 40px; height: 40px; }
+    body > .carte { width: calc(100% - 24px); max-width: 440px; margin: 64px 0 20px !important; grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+    .formulaire { padding: 22px 18px; }
+    input, select { font-size: 16px; }
+    .options { font-size: 14px; align-items: center; }
+    .lien { font-size: 14px; }
+    .pied { flex-direction: column; align-items: center; text-align: center; padding: 14px; }
+}
+
+/* Panneau bleu visible sur téléphone */
+.tech span:nth-of-type(2) { top: 66%; }
+@media (max-width: 760px) {
+    .accueil { display: block; padding: 20px 18px; }
+    .badge { margin-bottom: 12px; padding: 6px 12px; }
+    h2 { font-size: 23px; margin-bottom: 8px; }
+    .accueil ul { margin: 10px 0 0 18px; line-height: 1.7; font-size: 14px; }
+    .tech svg { opacity: .15; }
+    .tech span:nth-of-type(n+2) { display: none; }
+    .tech span:nth-of-type(1) { top: 16px; right: 16px; }
+}
