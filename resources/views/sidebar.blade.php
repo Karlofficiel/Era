@@ -11,8 +11,7 @@
      <symbol id="award" viewBox="0 0 24 24"><path d="M12 3a6 6 0 1 0 0 12 6 6 0 1 0 0-12zM8.5 14L7 21l5-3 5 3-1.5-7"/></symbol>
      <symbol id="gift" viewBox="0 0 24 24"><path d="M5 11v10h14V11M3 7h18v4H3zM12 7v14M12 7C10 2 5 4 8 7M12 7c2-5 7-3 4 0"/></symbol>
      <symbol id="parametres" viewBox="0 0 24 24"><path d="M10 3h4l.5 2.6 1.5.9 2.5-.9 2 3.4-2 1.8v2.4l2 1.8-2 3.4-2.5-.9-1.5.9-.5 2.6h-4l-.5-2.6-1.5-.9-2.5.9-2-3.4 2-1.8v-2.4L3.5 9l2-3.4 2.5.9 1.5-.9zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z"/></symbol>
-
-
+     <symbol id="ajout-etudiant" viewBox="0 0 24 24"><path d="M9 4a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM2 20c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></symbol>
 
     <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="parrain" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></symbol>
@@ -30,6 +29,7 @@
         <a href="/annonces"><svg class="icon"><use href="#annonces"/></svg> Annonces</a>
         <a href="/git-award"><svg class="icon"><use href="#award"/></svg>Git Award</a>
         <a href="/parametres"><svg class="icon"><use href="#parametres"/></svg> Paramètres</a>
+        <a href="/ajout-etudiant"><svg class="icon"><use href="#ajout-etudiant"/></svg>  Ajouter des étudiants</a>
         <a href="/profil" class="active"><svg><use href="#user"/></svg>Mon profil</a>
         <a href="#"><svg><use href="#parrain"/></svg>Voir mon Parrain</a>
         <a href="#"><svg><use href="#parrain"/></svg>Voir mon fileul</a>
