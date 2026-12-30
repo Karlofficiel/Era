@@ -24,17 +24,26 @@
 
 <aside class="sidebar">
     <div class="logo"><i></i><b> Mon</b>&nbsp Espace</div>
+
+    @if (auth()->user()?->role_id == 1)
         <a href="/vue" class="active"><svg class="icon"><use href="#vue-ensemble"/></svg> Vue d’ensemble</a>
         <a href="/activites"><svg class="icon"><use href="#activites"/></svg> Activités</a>
         <a href="/annonces"><svg class="icon"><use href="#annonces"/></svg> Annonces</a>
-        <a href="/git-award"><svg class="icon"><use href="#award"/></svg>Git Award</a>
         <a href="/parametres"><svg class="icon"><use href="#parametres"/></svg> Paramètres</a>
         <a href="/ajout-etudiant"><svg class="icon"><use href="#ajout-etudiant"/></svg>  Ajouter des étudiants</a>
-        <a href="/profil" class="active"><svg><use href="#user"/></svg>Mon profil</a>
-        <a href="#"><svg><use href="#parrain"/></svg>Voir mon Parrain</a>
-        <a href="#"><svg><use href="#parrain"/></svg>Voir mon fileul</a>
+    @endif 
 
-    <button type="button" id="ouvrir-deconnexion"><svg><use href="#logout"/></svg>Déconnexion</button>
+        <a href="/profil" class="#"><svg><use href="#user"/></svg>Mon profil</a>
+        <a href="/git-award"><svg class="icon"><use href="#award"/></svg>Git Award</a>
+
+
+    @if (auth()->user()?->role_id == 2)
+        <a href="#"><svg><use href="#parrain"/></svg>Voir mon filleul</a>
+    @elseif (auth()->user()?->role_id == 3)    
+        <a href="#"><svg><use href="#parrain"/></svg>Voir mon Parrain</a>
+    @endif
+
+        <button type="button" id="ouvrir-deconnexion"><svg><use href="#logout"/></svg>Déconnexion</button>
 </aside>
 
 <dialog id="confirmation">

@@ -32,6 +32,6 @@ class ConnexionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/');
+        return redirect(Auth::user()->role->nom === 'admin' ? '/vue' : '/profil');
     }
 }

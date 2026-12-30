@@ -66,7 +66,7 @@
             {{-- PHOTO DE FOND : placez votre image dans public/images/parrainage.jpg --}}
             <img class="fond" src="{{ asset('images/parrainage.jpg') }}" alt="" onerror="this.hidden = true">
 
-            <h2>PARRAINAGE ENSPD</h2>
+            <h2>PARRAINAGE GIT</h2>
             <p class="dates">03 - 06 FÉVRIER</p>
             <p class="theme">THÈME : L’ÉLÉGANCE AFRICAINE</p>
             <p>Célébrons la fraternité, le savoir et l’élégance africaine</p>

@@ -1,21 +1,11 @@
-// Aperçu sans back-end : la liste disparaît au rechargement
-const formulaire = document.getElementById('form-activites');
+  const dialogue = document.getElementById('dialog-suppression');
 
-formulaire.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const donnees = new FormData(formulaire);
-    const element = document.createElement('li');
-    const date = donnees.get('date').split('-').reverse().join('/');
-    element.textContent = `${donnees.get('nom')}\n${date} à ${donnees.get('heure')}, ${donnees.get('lieu')}\n${donnees.get('description')}`;
+        document.querySelectorAll('[data-form]').forEach(bouton => {
+            bouton.addEventListener('click', () => {
+                // Le bouton "Oui" enverra le formulaire de cette activité
+                document.getElementById('confirmer-suppression').setAttribute('form', bouton.dataset.form);
+                dialogue.showModal();
+            });
+        });
 
-    const affiche = donnees.get('affiche');
-    if (affiche.size > 0) {
-        const image = document.createElement('img');
-        image.src = URL.createObjectURL(affiche);
-        image.alt = `Affiche : ${donnees.get('nom')}`;
-        element.appendChild(image);
-    }
-    document.getElementById('liste-activites').prepend(element);
-    document.getElementById('vide-activites').hidden = true;
-    formulaire.reset();
-});
+        document.getElementById('annuler-suppression').addEventListener('click', () => dialogue.close());

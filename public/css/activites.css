@@ -14,3 +14,13 @@
 .page-activites ul { list-style: none; }
 .page-activites li { padding: 18px 0; border-top: 1px solid #e8ebf2; overflow-wrap: anywhere; white-space: pre-line; }
 .page-activites li img { display: block; max-width: 220px; margin-top: 12px; border-radius: 10px; }
+
+    .page-activites .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .page-activites .btn { display: inline-block; width: auto; margin: 0; padding: 12px 22px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .page-activites .btn.btn-clair { background: #edf2ff; color: #3454c4; }
+        .page-activites .btn.btn-clair:hover { background: #dce6ff; }
+        .page-activites .btn.btn-rouge { background: #b91c1c; color: #fff; }
+        .page-activites .btn.btn-rouge:hover { background: #991b1b; }
+        #dialog-suppression { border: 0; border-radius: 16px; padding: 32px; max-width: 360px; width: 90%; margin: auto; text-align: center; }
+        #dialog-suppression::backdrop { background: rgba(0, 0, 0, .45); }
+        #dialog-suppression .actions { justify-content: center; margin-top: 20px; }

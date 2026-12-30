@@ -1,13 +1,11 @@
-// Aperçu sans back-end : la liste disparaît au rechargement
-const formulaire = document.getElementById('form-annonces');
+const dialogue = document.getElementById('dialog-suppression');
 
-formulaire.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const donnees = new FormData(formulaire);
-    const element = document.createElement('li');
-    const notification = donnees.has('notifier') ? 'Notification demandée' : 'Sans notification';
-    element.textContent = `${donnees.get('titre')}\n${donnees.get('message')}\n${notification}`;
-    document.getElementById('liste-annonces').prepend(element);
-    document.getElementById('vide-annonces').hidden = true;
-    formulaire.reset();
-});
+        document.querySelectorAll('[data-form]').forEach(bouton => {
+            bouton.addEventListener('click', () => {
+                // Le bouton "Oui" enverra le formulaire de cette activité
+                document.getElementById('confirmer-suppression').setAttribute('form', bouton.dataset.form);
+                dialogue.showModal();
+            });
+        });
+
+        document.getElementById('annuler-suppression').addEventListener('click', () => dialogue.close());

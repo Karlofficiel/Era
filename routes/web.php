@@ -1,56 +1,38 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ConnexionController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\AnnonceController;
+use App\Http\Controllers\ActiviteController;
+use Illuminate\Support\Facades\Route;
 
 Route::view('/connexion', 'connexion')->name('login');
 Route::post('/connexion', [ConnexionController::class, 'connecter']);
 
+Route::redirect('/', '/connexion');
 
+// Tous les utilisateurs connectés
+Route::middleware('auth')->group(function () {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-Route::get('/', function () {
-    return view('sidebar');
+    Route::get('/profil', [ProfilController::class, 'edit']);
+    Route::put('/profil', [ProfilController::class, 'update']);
+    
+    Route::view('/git-award', 'git-award');
 });
 
-Route::get('/profil', function () {
-    return view('profil');
-});
+// Admin seulement
+Route::middleware(['auth', 'can:admin'])->group(function () {
+    Route::view('/vue', 'vue');
 
-Route::get('/vue', function () {
-        return view('vue');
-});
+     Route::resource('activites', ActiviteController::class)
+        ->parameters(['activites' => 'activite'])
+        ->except(['create', 'show']);
 
-Route::get('/activites', function () {
-    return view('activites');
-});
-
-Route::get('/annonces', function () {
-    return view('annonces');
-});
-
-Route::get('/parametres', function () {
-    return view('/parametres');
-});
-
-Route::get('/git-award', function () {
-    return view('git-award');
-});
+    Route::resource('annonces', AnnonceController::class)
+    ->parameters(['annonces' => 'annonce'])
+    ->except(['create', 'show']);
 
 
-
-Route::get('/ajout-etudiant', function () {
-    return view('ajout-etudiant');
+    Route::view('/parametres', 'parametres');
+    Route::view('/ajout-etudiant', 'ajout-etudiant');
 });
